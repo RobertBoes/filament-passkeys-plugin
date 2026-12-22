@@ -220,6 +220,9 @@ class FilamentPasskeysPlugin implements Plugin
 
         $panel->authenticatedRoutes(function (Panel $panel): void {
             Route::post('filament-passkeys/confirm-password', ConfirmPasswordController::class)
+                // The prefix keeps these attempts out of the counter that
+                // laravel/passkeys' own throttled routes share per user.
+                ->middleware('throttle:6,1,filament-passkeys-confirm-password')
                 ->name('filament-passkeys.confirm-password.store');
 
             Route::get('filament-passkeys/confirm-password/status', ConfirmedPasswordStatusController::class)
