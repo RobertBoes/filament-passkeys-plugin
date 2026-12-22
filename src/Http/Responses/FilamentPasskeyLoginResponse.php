@@ -19,7 +19,12 @@ class FilamentPasskeyLoginResponse implements PasskeyLoginResponseContract
 
     public function toResponse($request): JsonResponse
     {
-        $url = $this->resolvePanel()?->getUrl() ?? config('app.url');
+        $panel = $this->resolvePanel();
+
+        // Panel::getUrl() resolves tenants through the current panel.
+        Filament::setCurrentPanel($panel);
+
+        $url = $panel?->getUrl() ?? config('app.url');
 
         return new JsonResponse([
             'redirect' => redirect()->intended($url)->getTargetUrl(),
