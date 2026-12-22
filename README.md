@@ -51,7 +51,7 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-The JS bundle is registered as a Filament asset, so it gets published when `php artisan filament:assets` runs. Most Filament apps already run that automatically after `composer install` via the `post-update-cmd` script.
+The JS bundle is registered as a Filament asset, so it gets published when `php artisan filament:assets` runs. Most Filament apps already do that after every `composer install` or `composer update`, because Filament's installer adds `php artisan filament:upgrade` to the `post-autoload-dump` script.
 
 ## What you get
 
@@ -64,7 +64,7 @@ With the default config:
 
 The plugin uses Filament's pre-compiled component classes (`fi-section`, `fi-callout`, `fi-input-wrp`, etc.), so you do not need to add the plugin's blade files to your Tailwind content paths.
 
-The standalone management page at `/dashboard/passkeys` is off by default, because the profile page section covers the same workflow. Enable it with `->withManagePage()` if you prefer a dedicated route.
+The standalone management page is off by default, because the profile page section covers the same workflow. Enable it with `->withManagePage()` if you prefer a dedicated route. It is served at `passkeys` under the panel's path, so `/admin/passkeys` for a panel at `/admin`.
 
 ## Configuration
 
@@ -74,7 +74,7 @@ Each surface can be toggled:
 FilamentPasskeysPlugin::make()
     ->withLoginButton()          // login page button (default: on)
     ->withProfilePageSection()   // section on the profile page (default: on)
-    ->withManagePage()           // standalone /dashboard/passkeys page (default: off)
+    ->withManagePage()           // standalone /{panel}/passkeys page (default: off)
     ->withUserMenuItem();        // link in the user menu to the standalone page (default: on, requires withManagePage)
 ```
 
@@ -92,6 +92,13 @@ Label overrides:
 FilamentPasskeysPlugin::make()
     ->loginButtonLabel('Use a passkey')
     ->userMenuItemLabel('My keys');
+```
+
+The login button renders after the login form. Move it with any hook from `Filament\View\PanelsRenderHook`:
+
+```php
+FilamentPasskeysPlugin::make()
+    ->loginRenderHook(PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE);
 ```
 
 ## Integrating with a custom EditProfile
@@ -138,7 +145,7 @@ php artisan vendor:publish --tag="filament-passkeys-translations"
 
 ## Tenancy
 
-The plugin works the same with or without tenancy. Filament's `EditProfile` is panel-level by default, and the optional standalone management page is also registered at the panel root. So `/dashboard/passkeys` stays at the same URL whether or not the user is currently inside a tenant.
+The plugin works the same with or without tenancy. Filament's `EditProfile` is panel-level by default, and the optional standalone management page is also registered at the panel root. So its URL stays the same whether or not the user is currently inside a tenant.
 
 ## Testing
 
