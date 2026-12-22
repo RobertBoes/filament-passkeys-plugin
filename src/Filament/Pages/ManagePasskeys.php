@@ -30,7 +30,7 @@ class ManagePasskeys extends Page
         return false;
     }
 
-    public static function getNavigationLabel(): string
+    public static function getNavigationLabel(): string|Htmlable
     {
         return static::$navigationLabel
             ?? static::$title
