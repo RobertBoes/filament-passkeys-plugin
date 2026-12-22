@@ -22,8 +22,6 @@ class FilamentPasskeysServiceProvider extends ServiceProvider
             'filament-passkeys',
         );
 
-        $this->app->singleton(FilamentPasskeysPlugin::class);
-
         $this->app->bind(PasskeyLoginResponse::class, FilamentPasskeyLoginResponse::class);
         $this->app->bind(PasskeyRegistrationResponse::class, FilamentPasskeyRegistrationResponse::class);
     }
