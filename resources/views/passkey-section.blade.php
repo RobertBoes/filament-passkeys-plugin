@@ -1,6 +1,6 @@
 <x-filament::section
-    :heading="__('Passkeys')"
-    :description="__('Sign in without a password using your device biometrics or a security key.')"
+    :heading="__('filament-passkeys::passkeys.section.heading')"
+    :description="__('filament-passkeys::passkeys.section.description')"
     icon="heroicon-o-key"
     compact
     divided
