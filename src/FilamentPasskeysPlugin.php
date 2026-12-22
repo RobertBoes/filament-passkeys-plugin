@@ -124,8 +124,7 @@ class FilamentPasskeysPlugin implements Plugin
 
     public static function passkeysSection(): Section
     {
-        return Section::make('passkeys')
-            ->label(__('filament-passkeys::passkeys.section.heading'))
+        return Section::make(__('filament-passkeys::passkeys.section.heading'))
             ->description(__('filament-passkeys::passkeys.section.description'))
             ->icon('heroicon-o-key')
             ->compact()

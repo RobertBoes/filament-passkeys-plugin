@@ -7,14 +7,14 @@ namespace RobertBoes\FilamentPasskeys\Filament\Pages;
 use BackedEnum;
 use Filament\Facades\Filament;
 use Filament\Pages\Page;
+use Filament\Support\Components\Attributes\Unexposed;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 use Laravel\Passkeys\Contracts\PasskeyUser;
 
 class ManagePasskeys extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-key';
-
-    protected static ?string $title = 'Passkeys';
 
     protected static ?string $slug = 'passkeys';
 
@@ -28,6 +28,25 @@ class ManagePasskeys extends Page
     public function hasLogo(): bool
     {
         return false;
+    }
+
+    public static function getNavigationLabel(): string|Htmlable
+    {
+        return static::$navigationLabel
+            ?? static::$title
+            ?? __('filament-passkeys::passkeys.section.heading');
+    }
+
+    #[Unexposed]
+    public function getTitle(): string|Htmlable
+    {
+        return static::$title ?? __('filament-passkeys::passkeys.section.heading');
+    }
+
+    #[Unexposed]
+    public function getSubheading(): string|Htmlable|null
+    {
+        return $this->subheading ?? __('filament-passkeys::passkeys.section.description');
     }
 
     public static function shouldRegisterNavigation(): bool
