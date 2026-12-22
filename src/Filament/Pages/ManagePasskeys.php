@@ -30,6 +30,13 @@ class ManagePasskeys extends Page
         return false;
     }
 
+    public static function getNavigationLabel(): string
+    {
+        return static::$navigationLabel
+            ?? static::$title
+            ?? __('filament-passkeys::passkeys.section.heading');
+    }
+
     #[Unexposed]
     public function getTitle(): string|Htmlable
     {
@@ -39,7 +46,7 @@ class ManagePasskeys extends Page
     #[Unexposed]
     public function getSubheading(): string|Htmlable|null
     {
-        return $this->subheading ?? __('filament-passkeys::passkeys.page.description');
+        return $this->subheading ?? __('filament-passkeys::passkeys.section.description');
     }
 
     public static function shouldRegisterNavigation(): bool

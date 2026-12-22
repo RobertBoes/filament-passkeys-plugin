@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use RobertBoes\FilamentPasskeys\Filament\Pages\ManagePasskeys;
+use RobertBoes\FilamentPasskeys\FilamentPasskeysPlugin;
 
 beforeEach(function () {
     // Load the group first, so addLines() overrides it instead of replacing it.
@@ -11,7 +12,6 @@ beforeEach(function () {
     app('translator')->addLines([
         'passkeys.section.heading' => 'Toegangssleutels',
         'passkeys.section.description' => 'Log in zonder wachtwoord.',
-        'passkeys.page.description' => 'Beheer je toegangssleutels.',
     ], 'en', 'filament-passkeys');
 });
 
@@ -25,5 +25,13 @@ it('uses the package translations on the manage page', function () {
     $page = new ManagePasskeys();
 
     expect($page->getTitle())->toBe('Toegangssleutels')
-        ->and($page->getSubheading())->toBe('Beheer je toegangssleutels.');
+        ->and($page->getSubheading())->toBe('Log in zonder wachtwoord.')
+        ->and(ManagePasskeys::getNavigationLabel())->toBe('Toegangssleutels');
+});
+
+it('uses the package translations in the schema section', function () {
+    $section = FilamentPasskeysPlugin::passkeysSection();
+
+    expect($section->getHeading())->toBe('Toegangssleutels')
+        ->and($section->getDescription())->toBe('Log in zonder wachtwoord.');
 });

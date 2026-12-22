@@ -15,10 +15,6 @@ return [
         'description' => 'Sign in without a password using your device biometrics or a security key.',
     ],
 
-    'page' => [
-        'description' => 'Passkeys let you sign in without a password using your device biometrics or a security key.',
-    ],
-
     'list' => [
         'added' => 'Added :date',
         'just_now' => 'Added just now',
