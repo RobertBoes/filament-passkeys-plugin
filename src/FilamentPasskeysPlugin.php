@@ -21,6 +21,7 @@ use Livewire\Livewire;
 use RobertBoes\FilamentPasskeys\Filament\Pages\ManagePasskeys;
 use RobertBoes\FilamentPasskeys\Http\Controllers\ConfirmPasswordController;
 use RobertBoes\FilamentPasskeys\Http\Controllers\ConfirmedPasswordStatusController;
+use RobertBoes\FilamentPasskeys\Http\Responses\FilamentPasskeyLoginResponse;
 
 class FilamentPasskeysPlugin implements Plugin
 {
@@ -192,6 +193,11 @@ class FilamentPasskeysPlugin implements Plugin
         if ($this->isUndertakingMultiFactorAuthentication()) {
             return '';
         }
+
+        session()->put(
+            FilamentPasskeyLoginResponse::PANEL_SESSION_KEY,
+            Filament::getCurrentOrDefaultPanel()?->getId(),
+        );
 
         return view('filament-passkeys::login-button', [
             'label' => $this->getLoginButtonLabel(),
